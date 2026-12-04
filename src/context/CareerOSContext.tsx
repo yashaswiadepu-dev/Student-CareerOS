@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import {
   CANONICAL_SKILLS,
   LEARNING_RESOURCES,
@@ -32,6 +32,8 @@ interface CareerOSContextValue {
   setActiveStudentId: (id: string) => void;
   activeModule: ModuleId;
   setActiveModule: (mod: ModuleId) => void;
+  theme: 'light' | 'dark';
+  toggleTheme: () => void;
   notification: GraphNotification | null;
   dismissNotification: () => void;
   jobs: JobListing[];
@@ -105,7 +107,28 @@ export function CareerOSProvider({ children }: { children: React.ReactNode }) {
   const [students, setStudents] = useState<StudentProfile[]>(SEED_STUDENTS);
   const [activeStudentId, setActiveStudentId] = useState<string>(SEED_STUDENTS[0].id);
   const [activeModule, setActiveModule] = useState<ModuleId>('dashboard');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = window.localStorage.getItem('careeros_theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    }
+    return 'light';
+  });
   const [notification, setNotification] = useState<GraphNotification | null>(null);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    window.localStorage.setItem('careeros_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   const activeStudent = useMemo(
     () => students.find((s) => s.id === activeStudentId) || students[0],
@@ -606,6 +629,8 @@ export function CareerOSProvider({ children }: { children: React.ReactNode }) {
         setActiveStudentId,
         activeModule,
         setActiveModule,
+        theme,
+        toggleTheme,
         notification,
         dismissNotification: () => setNotification(null),
         jobs: SEED_JOBS,

@@ -20,10 +20,10 @@ export function ReadinessRing({ score, tier, size = 132 }: ReadinessRingProps) {
 
   const textColor =
     tier === 'Job Ready'
-      ? 'text-emerald-700'
+      ? 'text-emerald-700 dark:text-emerald-400'
       : tier === 'On Track'
-      ? 'text-blue-700'
-      : 'text-amber-700';
+      ? 'text-blue-700 dark:text-blue-400'
+      : 'text-amber-700 dark:text-amber-400';
 
   return (
     <div className="flex items-center gap-5">
@@ -34,7 +34,7 @@ export function ReadinessRing({ score, tier, size = 132 }: ReadinessRingProps) {
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#E2E8F0"
+            className="stroke-slate-200 dark:stroke-slate-800"
             strokeWidth={strokeWidth}
           />
           <circle
@@ -51,17 +51,17 @@ export function ReadinessRing({ score, tier, size = 132 }: ReadinessRingProps) {
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-mono font-semibold text-slate-900 tabular-nums">
+          <span className="text-3xl font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
             {clamped}
           </span>
-          <span className="text-[11px] text-slate-500">/ 100</span>
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">/ 100</span>
         </div>
       </div>
 
       <div>
-        <div className="text-xs text-slate-500">Career Readiness</div>
+        <div className="text-xs text-slate-500 dark:text-slate-400">Career Readiness</div>
         <div className={`text-sm font-semibold mt-0.5 ${textColor}`}>{tier}</div>
-        <p className="text-xs text-slate-600 mt-1 max-w-[200px] leading-relaxed">
+        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-[200px] leading-relaxed">
           Composite of role benchmarks, verified proof, and interview practice.
         </p>
       </div>

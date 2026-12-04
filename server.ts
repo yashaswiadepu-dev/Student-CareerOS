@@ -117,13 +117,14 @@ app.post('/api/ai/roadmap', async (req: Request, res: Response) => {
     const ai = getAiClient();
     const { student, targetRole, skillGaps, canonicalSkills } = req.body;
 
-    const prompt = `Generate a personalized semester-by-semester career roadmap for this student targeting "${targetRole}".
+    const prompt = `Compare this student's current Skill Graph against the requirements for "${targetRole}", list the top skill gaps, and generate a personalized semester-by-semester career roadmap.
 Student Year: ${student.year} (of 4-year degree), Branch: ${student.branch}
 Current Skills: ${JSON.stringify(student.skills)}
-Identified Skill Gaps (sorted by urgency): ${JSON.stringify(skillGaps)}
+Computed Skill Gaps (sorted by urgency): ${JSON.stringify(skillGaps)}
 Canonical Skill IDs allowed: ${JSON.stringify(canonicalSkills.map((s: { id: string; name: string }) => `${s.id} (${s.name})`))}
 
 Requirements:
+- Return "gapSummary": 3 to 5 prioritized skill gaps with current vs target proficiency and "whyCritical" explaining the gap's career impact.
 - Create 4 to 6 actionable roadmap items across upcoming semesters (e.g., "Sem ${(student.year * 2)} · Active", "Sem ${Math.min(8, student.year * 2 + 1)} · Next", etc.).
 - Mix "Course", "Project", and "Milestone" types.
 - Use ONLY valid canonical skill IDs from the provided list in skillIds.
@@ -134,13 +135,26 @@ Requirements:
       contents: prompt,
       config: {
         systemInstruction:
-          'You are CareerOS Roadmap Architect. Return strictly structured JSON with concrete, realistic semester items grounded in the student skill gaps.',
+          'You are CareerOS Roadmap Architect. Return strictly structured JSON with explicit gap comparison and concrete, realistic semester items grounded in the student skill gaps.',
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
           properties: {
             strategySummary: { type: Type.STRING },
             whyThisSequence: { type: Type.STRING },
+            gapSummary: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  skillName: { type: Type.STRING },
+                  current: { type: Type.INTEGER },
+                  target: { type: Type.INTEGER },
+                  whyCritical: { type: Type.STRING },
+                },
+                required: ['skillName', 'current', 'target', 'whyCritical'],
+              },
+            },
             items: {
               type: Type.ARRAY,
               items: {
@@ -167,7 +181,7 @@ Requirements:
               },
             },
           },
-          required: ['strategySummary', 'whyThisSequence', 'items'],
+          required: ['strategySummary', 'whyThisSequence', 'gapSummary', 'items'],
         },
       },
     });
@@ -179,16 +193,20 @@ Requirements:
   }
 });
 
-// 3. ATS-Friendly Resume Tailoring
+// 3. ATS-Friendly Resume Tailoring (supports seeded job or pasted JD)
 app.post('/api/ai/tailor-resume', async (req: Request, res: Response) => {
   try {
     const ai = getAiClient();
-    const { student, job, skillNames } = req.body;
+    const { student, job, pastedJobDescription, skillNames } = req.body;
 
-    const prompt = `Tailor an ATS-friendly resume from the student's living Skill Graph for this specific job listing.
-Target Job: ${job.title} at ${job.company} (${job.type}, ${job.location})
+    const targetJobBlock = pastedJobDescription
+      ? `Pasted Job Description:\n${pastedJobDescription}`
+      : `Target Job: ${job.title} at ${job.company} (${job.type}, ${job.location})
 Job Description: ${job.description}
-Required Skills: ${JSON.stringify(job.requiredSkills)}
+Required Skills: ${JSON.stringify(job.requiredSkills)}`;
+
+    const prompt = `Tailor an ATS-friendly resume from the student's living Skill Graph for this specific job description.
+${targetJobBlock}
 Student: ${student.name} (${student.branch}, Year ${student.year}, CGPA ${student.cgpa})
 Student Skills: ${JSON.stringify(student.skills)}
 Student Projects: ${JSON.stringify(student.projects)}
@@ -196,10 +214,10 @@ Student Certificates: ${JSON.stringify(student.certificates)}
 Skill Name Lookup: ${JSON.stringify(skillNames)}
 
 Requirements:
-- Write a crisp 2-sentence ATS-aligned professional summary.
-- Select the top prioritized skills matching the job.
+- Write a crisp 2-sentence ATS-aligned professional summary tailored to the job description.
+- Select the top prioritized skills matching the job description.
 - Rewrite 3-4 impact-driven bullet points anchored strictly to the student's real projects/certificates (never invent fake employers or projects).
-- For each bullet, explain "whyIncluded" (which job keywords/skills it satisfies).
+- For each bullet, explain "whyIncluded" (which JD keywords/skills it satisfies).
 - Provide "missingKeywordsNotice" and "overallWhy" explaining the ATS match score.`;
 
     const response = await ai.models.generateContent({

@@ -70,7 +70,7 @@ export function SkillRadarChart({ student }: SkillRadarChartProps) {
                 key={ring}
                 points={pts}
                 fill="none"
-                stroke="#E2E8F0"
+                className="stroke-slate-200 dark:stroke-slate-700"
                 strokeWidth="1"
               />
             );
@@ -87,7 +87,11 @@ export function SkillRadarChart({ student }: SkillRadarChartProps) {
                 y1={cy}
                 x2={outer.x}
                 y2={outer.y}
-                stroke={isSelected ? '#2563EB' : '#E2E8F0'}
+                className={
+                  isSelected
+                    ? 'stroke-blue-600 dark:stroke-blue-400'
+                    : 'stroke-slate-200 dark:stroke-slate-700'
+                }
                 strokeWidth={isSelected ? 1.5 : 1}
               />
             );
@@ -96,8 +100,7 @@ export function SkillRadarChart({ student }: SkillRadarChartProps) {
           {/* Target benchmark polygon */}
           <polygon
             points={targetPoints}
-            fill="rgba(100, 116, 139, 0.08)"
-            stroke="#64748B"
+            className="fill-slate-500/10 stroke-slate-500 dark:stroke-slate-400"
             strokeWidth="1.5"
             strokeDasharray="4 3"
           />
@@ -105,8 +108,7 @@ export function SkillRadarChart({ student }: SkillRadarChartProps) {
           {/* Current student proficiency polygon */}
           <polygon
             points={currentPoints}
-            fill="rgba(37, 99, 235, 0.16)"
-            stroke="#2563EB"
+            className="fill-blue-600/15 dark:fill-blue-500/20 stroke-blue-600 dark:stroke-blue-400"
             strokeWidth="2"
           />
 
@@ -151,8 +153,11 @@ export function SkillRadarChart({ student }: SkillRadarChartProps) {
                   cx={pt.x}
                   cy={pt.y}
                   r={isSelected ? 5 : 3.5}
-                  fill={isSelected ? '#1D4ED8' : '#2563EB'}
-                  stroke="#FFFFFF"
+                  className={
+                    isSelected
+                      ? 'fill-blue-700 dark:fill-blue-300 stroke-white dark:stroke-slate-900'
+                      : 'fill-blue-600 dark:fill-blue-400 stroke-white dark:stroke-slate-900'
+                  }
                   strokeWidth="1.5"
                 />
                 <text
@@ -161,7 +166,9 @@ export function SkillRadarChart({ student }: SkillRadarChartProps) {
                   textAnchor={anchor}
                   dominantBaseline="middle"
                   className={`text-[11px] font-medium select-none ${
-                    isSelected ? 'fill-blue-700 font-semibold' : 'fill-slate-600'
+                    isSelected
+                      ? 'fill-blue-700 dark:fill-blue-300 font-semibold'
+                      : 'fill-slate-600 dark:fill-slate-400'
                   }`}
                 >
                   {shortName}
@@ -171,54 +178,54 @@ export function SkillRadarChart({ student }: SkillRadarChartProps) {
           })}
         </svg>
 
-        <div className="flex items-center gap-6 text-xs text-slate-600 mt-1">
+        <div className="flex items-center gap-6 text-xs text-slate-600 dark:text-slate-400 mt-1">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-3 h-0.5 bg-blue-600" />
+            <span className="inline-block w-3 h-0.5 bg-blue-600 dark:bg-blue-400" />
             <span>Current Skill Graph</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="inline-block w-3 h-0.5 border-t border-dashed border-slate-500" />
+            <span className="inline-block w-3 h-0.5 border-t border-dashed border-slate-500 dark:border-slate-400" />
             <span>{benchmark.title} Target</span>
           </div>
         </div>
       </div>
 
       {/* Selected Node Inspector */}
-      <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-slate-200 pt-4 lg:pt-0 lg:pl-6 space-y-4">
+      <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 pt-4 lg:pt-0 lg:pl-6 space-y-4">
         <div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Selected Node · {selectedMeta.category}
           </p>
-          <h4 className="text-base font-semibold text-slate-900 mt-0.5">
+          <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100 mt-0.5">
             {selectedMeta.name}
           </h4>
-          <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
             {selectedMeta.description}
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-3 py-3 border-y border-slate-100">
+        <div className="grid grid-cols-3 gap-3 py-3 border-y border-slate-100 dark:border-slate-800">
           <div>
-            <div className="text-xs text-slate-500">Current</div>
-            <div className="text-lg font-mono font-semibold text-slate-900 tabular-nums">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Current</div>
+            <div className="text-lg font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               {selectedCurrent}
             </div>
           </div>
           <div>
-            <div className="text-xs text-slate-500">Target</div>
-            <div className="text-lg font-mono font-semibold text-slate-700 tabular-nums">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Target</div>
+            <div className="text-lg font-mono font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
               {selectedTarget}
             </div>
           </div>
           <div>
-            <div className="text-xs text-slate-500">Gap</div>
+            <div className="text-xs text-slate-500 dark:text-slate-400">Gap</div>
             <div
               className={`text-lg font-mono font-semibold tabular-nums ${
                 gap === 0
-                  ? 'text-emerald-700'
+                  ? 'text-emerald-700 dark:text-emerald-400'
                   : gap >= 20
-                  ? 'text-red-700'
-                  : 'text-amber-700'
+                  ? 'text-red-700 dark:text-red-400'
+                  : 'text-amber-700 dark:text-amber-400'
               }`}
             >
               {gap === 0 ? 'Met' : `-${gap}`}
@@ -227,13 +234,13 @@ export function SkillRadarChart({ student }: SkillRadarChartProps) {
         </div>
 
         <div className="space-y-1.5">
-          <div className="text-xs font-medium text-slate-700">
+          <div className="text-xs font-medium text-slate-700 dark:text-slate-300">
             Verification &amp; Evidence
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             {selectedNode?.evidenceNote || 'Not yet recorded in Skill Graph.'}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Verified via:{' '}
             {selectedNode?.verifiedBy.length
               ? selectedNode.verifiedBy.join(' · ')

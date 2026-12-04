@@ -38,7 +38,6 @@ export function PlacementCellModule() {
   ).length;
   const atRiskCount = cohortRows.filter((r) => r.readiness.overall < 60).length;
 
-  // Market Demand (% of 20 jobs requiring each skill) vs Cohort Average Proficiency
   const marketVsCohort = useMemo(() => {
     return skillsCatalog
       .map((skill) => {
@@ -87,21 +86,21 @@ export function PlacementCellModule() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Module 09 · Placement Cell &amp; Mentor Intelligence
           </p>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight mt-1">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mt-1">
             Cohort Skill Gaps &amp; Placement Readiness
           </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
             Live cohort telemetry aggregated from all {students.length} student Skill Graphs
             against {jobs.length} active industry job descriptions.
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg self-start">
+        <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg self-start">
           {(
             [
               { id: 'all', label: `All Students (${students.length})` },
@@ -115,8 +114,8 @@ export function PlacementCellModule() {
               onClick={() => setRiskFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 riskFilter === tab.id
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {tab.label}
@@ -127,42 +126,42 @@ export function PlacementCellModule() {
 
       {/* Top Cohort KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-xl border border-slate-200 bg-white">
-          <div className="text-xs text-slate-500">Cohort Avg Readiness</div>
-          <div className="text-2xl font-mono font-bold text-slate-900 tabular-nums mt-1">
+        <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Cohort Avg Readiness</div>
+          <div className="text-2xl font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-1">
             {avgReadiness} / 100
           </div>
-          <div className="text-xs text-slate-500 mt-1">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Across {students.length} active Skill Graphs
           </div>
         </div>
 
-        <div className="p-5 rounded-xl border border-slate-200 bg-white">
-          <div className="text-xs text-slate-500">Job-Ready Students</div>
-          <div className="text-2xl font-mono font-bold text-emerald-700 tabular-nums mt-1">
+        <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Job-Ready Students</div>
+          <div className="text-2xl font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums mt-1">
             {readyCount}
           </div>
-          <div className="text-xs text-slate-500 mt-1">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Readiness score ≥ 78
           </div>
         </div>
 
-        <div className="p-5 rounded-xl border border-slate-200 bg-white">
-          <div className="text-xs text-slate-500">Students At Risk</div>
-          <div className="text-2xl font-mono font-bold text-red-700 tabular-nums mt-1">
+        <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Students At Risk</div>
+          <div className="text-2xl font-mono font-bold text-red-700 dark:text-red-400 tabular-nums mt-1">
             {atRiskCount}
           </div>
-          <div className="text-xs text-slate-500 mt-1">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Score &lt; 60 · Needs mentor intervention
           </div>
         </div>
 
-        <div className="p-5 rounded-xl border border-slate-200 bg-white">
-          <div className="text-xs text-slate-500">Largest Cohort Deficit</div>
-          <div className="text-lg font-bold text-slate-900 mt-1 truncate">
+        <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Largest Cohort Deficit</div>
+          <div className="text-lg font-bold text-slate-900 dark:text-slate-100 mt-1 truncate">
             {marketVsCohort[0]?.skill.name}
           </div>
-          <div className="text-xs font-mono text-amber-700 tabular-nums mt-1">
+          <div className="text-xs font-mono text-amber-700 dark:text-amber-400 tabular-nums mt-1">
             -{marketVsCohort[0]?.deficit} pts vs market bar
           </div>
         </div>
@@ -171,12 +170,12 @@ export function PlacementCellModule() {
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Readiness Distribution */}
-        <section className="lg:col-span-4 p-6 rounded-xl border border-slate-200 bg-white space-y-5">
+        <section className="lg:col-span-4 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Readiness Distribution
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Cohort tier segmentation across active students
             </p>
           </div>
@@ -205,14 +204,14 @@ export function PlacementCellModule() {
               return (
                 <div key={bucket.label} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-slate-800">
+                    <span className="font-medium text-slate-800 dark:text-slate-200">
                       {bucket.label}
                     </span>
-                    <span className="font-mono tabular-nums text-slate-600">
+                    <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400">
                       {bucket.count} ({pct}%)
                     </span>
                   </div>
-                  <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div className="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <div
                       className={`h-full rounded-full ${bucket.color}`}
                       style={{ width: `${pct}%` }}
@@ -223,9 +222,9 @@ export function PlacementCellModule() {
             })}
           </div>
 
-          <div className="pt-4 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             Insight: At-risk students show lowest scores in{' '}
-            <strong className="text-slate-900">
+            <strong className="text-slate-900 dark:text-slate-100">
               {marketVsCohort
                 .slice(0, 2)
                 .map((m) => m.skill.name)
@@ -236,12 +235,12 @@ export function PlacementCellModule() {
         </section>
 
         {/* Market Demand vs Cohort Supply */}
-        <section className="lg:col-span-8 p-6 rounded-xl border border-slate-200 bg-white space-y-4">
+        <section className="lg:col-span-8 p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               In-Demand Skills vs. Cohort Supply
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Compares average proficiency required by the {jobs.length} open job descriptions
               against cohort average proficiency.
             </p>
@@ -251,21 +250,21 @@ export function PlacementCellModule() {
             {marketVsCohort.slice(0, 8).map((row) => (
               <div key={row.skill.id} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-slate-900">
+                  <span className="font-medium text-slate-900 dark:text-slate-100">
                     {row.skill.name}{' '}
-                    <span className="text-slate-400 font-normal">
+                    <span className="text-slate-400 dark:text-slate-500 font-normal">
                       · {row.jobCount}/{jobs.length} jobs
                     </span>
                   </span>
-                  <span className="font-mono tabular-nums text-slate-600">
+                  <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400">
                     Cohort {row.cohortAvg} vs Req {row.avgReqThreshold}{' '}
                     <strong
                       className={
                         row.deficit > 15
-                          ? 'text-red-700'
+                          ? 'text-red-700 dark:text-red-400'
                           : row.deficit > 0
-                          ? 'text-amber-700'
-                          : 'text-emerald-700'
+                          ? 'text-amber-700 dark:text-amber-400'
+                          : 'text-emerald-700 dark:text-emerald-400'
                       }
                     >
                       {row.deficit > 0 ? `(-${row.deficit})` : '(Met)'}
@@ -273,10 +272,9 @@ export function PlacementCellModule() {
                   </span>
                 </div>
 
-                <div className="relative h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                  {/* Required benchmark line */}
+                <div className="relative h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <div
-                    className="absolute top-0 bottom-0 w-0.5 bg-slate-700 z-10"
+                    className="absolute top-0 bottom-0 w-0.5 bg-slate-700 dark:bg-slate-200 z-10"
                     style={{ left: `${row.avgReqThreshold}%` }}
                   />
                   <div
@@ -297,12 +295,12 @@ export function PlacementCellModule() {
       </div>
 
       {/* Cohort Student Table */}
-      <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200">
-          <h2 className="text-base font-semibold text-slate-900">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
             Student Cohort Roster &amp; Risk Signals
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Inspect any student&apos;s live Skill Graph or intervene on critical skill gaps.
           </p>
         </div>
@@ -310,7 +308,7 @@ export function PlacementCellModule() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 text-xs text-slate-500 bg-slate-50/70">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 bg-slate-50/70 dark:bg-slate-950/60">
                 <th className="py-2.5 px-6 font-medium">Student</th>
                 <th className="py-2.5 px-4 font-medium">Year &amp; Branch</th>
                 <th className="py-2.5 px-4 font-medium">Target Role</th>
@@ -319,14 +317,14 @@ export function PlacementCellModule() {
                 <th className="py-2.5 px-6 font-medium text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
               {filteredRoster.map(({ student, readiness, criticalGaps }) => {
                 const isActive = student.id === activeStudentId;
                 return (
                   <tr
                     key={student.id}
-                    className={`hover:bg-slate-50/80 transition-colors ${
-                      isActive ? 'bg-blue-50/40' : ''
+                    className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${
+                      isActive ? 'bg-blue-50/40 dark:bg-blue-950/30' : ''
                     }`}
                   >
                     <td className="py-3.5 px-6">
@@ -335,25 +333,25 @@ export function PlacementCellModule() {
                           src={student.avatarUrl}
                           alt={student.name}
                           referrerPolicy="no-referrer"
-                          className="w-8 h-8 rounded-lg object-cover bg-slate-100 border border-slate-200 shrink-0"
+                          className="w-8 h-8 rounded-lg object-cover bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0"
                         />
                         <div>
-                          <div className="font-medium text-slate-900">
+                          <div className="font-medium text-slate-900 dark:text-slate-100">
                             {student.name}
                           </div>
-                          <div className="text-xs text-slate-500 font-mono tabular-nums">
+                          <div className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
                             CGPA {student.cgpa}
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-slate-600">
+                    <td className="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">
                       Year {student.year} · {student.branch}
                     </td>
-                    <td className="py-3.5 px-4 text-xs font-medium text-slate-800">
+                    <td className="py-3.5 px-4 text-xs font-medium text-slate-800 dark:text-slate-200">
                       {student.targetRole}
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-slate-600">
+                    <td className="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">
                       {criticalGaps.length > 0
                         ? criticalGaps
                             .slice(0, 2)
@@ -362,16 +360,16 @@ export function PlacementCellModule() {
                         : 'No critical gaps'}
                     </td>
                     <td className="py-3.5 px-4 text-right">
-                      <div className="font-mono font-semibold text-slate-900 tabular-nums">
+                      <div className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                         {readiness.overall}
                       </div>
                       <div
                         className={`text-[11px] font-medium ${
                           readiness.tier === 'Job Ready'
-                            ? 'text-emerald-700'
+                            ? 'text-emerald-700 dark:text-emerald-400'
                             : readiness.tier === 'On Track'
-                            ? 'text-blue-700'
-                            : 'text-red-700'
+                            ? 'text-blue-700 dark:text-blue-400'
+                            : 'text-red-700 dark:text-red-400'
                         }`}
                       >
                         {readiness.tier}
@@ -384,7 +382,7 @@ export function PlacementCellModule() {
                           setActiveStudentId(student.id);
                           setActiveModule('dashboard');
                         }}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg whitespace-nowrap"
                       >
                         {isActive ? 'Viewing' : 'Inspect Graph'}
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
